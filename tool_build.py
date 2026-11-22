@@ -15,7 +15,12 @@ def email() -> str:
     return f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 
 
-def page(path: str, title: str, description: str, body: str, root: str) -> None:
+SITE = "https://morio77.github.io/30daysplank-site/"
+IOS_URL = "https://apps.apple.com/jp/app/id1537974639"
+ANDROID_URL = "https://play.google.com/store/apps/details?id=work.hondakenya.thirty_days_plank"
+
+
+def page(path: str, title: str, description: str, body: str, root: str, head: str = "") -> None:
     html = f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -23,7 +28,7 @@ def page(path: str, title: str, description: str, body: str, root: str) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} - {APP}</title>
   <meta name="description" content="{description}">
-  <link rel="stylesheet" href="{root}style.css">
+  <link rel="stylesheet" href="{root}style.css">{head}
   <!-- tool_build.py で作るファイル。直すときは tool_build.py を直して作り直す -->
 </head>
 <body>
@@ -196,3 +201,32 @@ page("terms/index.html", "利用規約", f"{APP}の利用規約", f"""
     <li>プランクは体に負担のかかる運動です。体調に合わせて無理のない範囲で行ってください。</li>
   </ul>
 """, "../")
+
+
+# アプリの中の共有に入れるリンク。開いた端末の OS のストアへ移り、パソコンでは両方のストアを出す
+page("app/index.html", "ダウンロード", "30 日間、毎日のプランクをタイマーで行い、○×の表で記録するアプリ。広告なし。", f"""
+  <div class="download">
+    <img src="./icon.png" alt="" width="96" height="96">
+    <h1>{APP}</h1>
+    <p>30 日間、毎日決められた秒数のプランクをタイマーで行い、○×の表で記録するアプリです。広告はありません。</p>
+    <p class="stores">
+      <a class="store" href="{IOS_URL}">App Store で見る（iPhone）</a>
+      <a class="store" href="{ANDROID_URL}">Google Play で見る（Android）</a>
+    </p>
+  </div>
+""", "../", head=f"""
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{APP}">
+  <meta property="og:description" content="30 日間、毎日のプランクをタイマーで行い、○×の表で記録するアプリ。広告なし。">
+  <meta property="og:url" content="{SITE}app/">
+  <meta property="og:image" content="{SITE}app/icon.png">
+  <meta name="twitter:card" content="summary">
+  <script>
+    // iPhone・iPad は App Store、Android は Google Play へ。ほか（パソコン）はこのページを出す
+    (function () {{
+      var ua = navigator.userAgent;
+      var iPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+      if (/iPhone|iPad|iPod/.test(ua) || iPadOS) location.replace("{IOS_URL}");
+      else if (/Android/.test(ua)) location.replace("{ANDROID_URL}");
+    }})();
+  </script>""")

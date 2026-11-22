@@ -46,3 +46,7 @@ th { white-space: nowrap; }
 }
 footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); }
 footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.92rem; }
+.download { text-align: center; padding-top: 16px; }
+.download img { border-radius: 22px; }
+.stores { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
+.store { display: inline-block; min-width: 260px; padding: 12px 20px; border-radius: 12px; background: #673AB7; color: #fff; text-decoration: none; font-weight: 700; }
